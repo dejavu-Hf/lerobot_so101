@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="325" viewBox="0 0 1140 325" role="img" aria-labelledby="act-title act-desc">
+<title id="act-title">How ACT controls the workshop robot</title>
+<desc id="act-desc">Two RGB images and six measured joint positions enter the ACT policy. It predicts 30 future six-joint target actions. MuJoCo executes the 30 actions at 20 hertz, then the policy receives a new observation. ACT cannot access object poses.</desc>
+<defs><marker id="act-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0acbb"/></marker></defs>
+<rect width="1140" height="325" rx="18" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="35" y="70" width="285" height="145" rx="16" fill="#f4f8fc" stroke="#dce3eb"/>
+<text x="55" y="110" font-size="23" fill="#1d2939" font-weight="700">1 · Observe</text>
+<text x="55" y="148" font-size="16" fill="#536174" font-weight="400">Fixed RGB + wrist RGB (384 × 384)</text>
+<text x="55" y="176" font-size="16" fill="#536174" font-weight="400">6 measured joint positions</text>
+<rect x="400" y="70" width="305" height="145" rx="16" fill="#fff6ce" stroke="#dce3eb"/>
+<text x="420" y="110" font-size="23" fill="#1d2939" font-weight="700">2 · Predict with ACT</text>
+<text x="420" y="148" font-size="16" fill="#536174" font-weight="400">Image backbone + transformer</text>
+<text x="420" y="176" font-size="16" fill="#536174" font-weight="400">A chunk of 30 future actions</text>
+<rect x="785" y="70" width="320" height="145" rx="16" fill="#f4f8fc" stroke="#dce3eb"/>
+<text x="805" y="110" font-size="23" fill="#1d2939" font-weight="700">3 · Execute in MuJoCo</text>
+<text x="805" y="148" font-size="16" fill="#536174" font-weight="400">6 joint targets per action, in radians</text>
+<text x="805" y="176" font-size="16" fill="#536174" font-weight="400">30 actions at 20 Hz = 1.5 seconds</text>
+<g fill="none" stroke="#a0acbb" stroke-width="2.5" marker-end="url(#act-arrow)"><path d="M333 142h52"/><path d="M718 142h52"/><path d="M947 225v40H177v-35"/></g>
+<text x="363" y="297" font-size="18" fill="#536174" font-weight="400">Observe again, predict the next chunk, repeat.</text>
+<text x="35" y="36" font-size="12" fill="#8a6a00" font-weight="700">THE LEARNED POLICY USES IMAGES + JOINT STATE; OBJECT POSES ARE RESERVED FOR THE SCRIPTED EXPERT.</text>
+</g></svg>

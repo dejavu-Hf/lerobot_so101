@@ -1,0 +1,18 @@
+# Native Windows / Python 3.10 / initial ACT simulation workflow.
+# 原生 Windows / Python 3.10 / 首次 ACT 仿真流程。
+# Compatibility recommendations, not a runtime-verified lockfile.
+# 兼容性建议；尚非经过实机验证的完整锁文件。
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+mujoco==3.1.6
+datasets==3.4.1
+safetensors==0.5.3
+transformers==4.50.3
+huggingface-hub==0.30.2
+diffusers==0.33.1
+numpy==1.26.4
+pyarrow==19.0.1
+av==14.2.0
+opencv-python-headless==4.11.0.86
+zarr<3

@@ -1,0 +1,82 @@
+[
+  {
+    "file": "so101/assets/waveshare_mounting_plate_so101_v2.stl",
+    "original_faces": 1254,
+    "faces": 1254
+  },
+  {
+    "file": "so101/assets/sts3215_03a_v1.stl",
+    "original_faces": 19080,
+    "faces": 6384
+  },
+  {
+    "file": "so101/assets/motor_holder_so101_base_v1.stl",
+    "original_faces": 22586,
+    "faces": 5064
+  },
+  {
+    "file": "so101/assets/wrist_roll_follower_so101_v1.stl",
+    "original_faces": 28796,
+    "faces": 14120
+  },
+  {
+    "file": "so101/assets/moving_jaw_so101_v1.stl",
+    "original_faces": 28270,
+    "faces": 10186
+  },
+  {
+    "file": "so101/assets/base_motor_holder_so101_v1.stl",
+    "original_faces": 37540,
+    "faces": 7240
+  },
+  {
+    "file": "so101/assets/upper_arm_so101_v1.stl",
+    "original_faces": 26068,
+    "faces": 8544
+  },
+  {
+    "file": "so101/assets/wrist_roll_pitch_so101_v2.stl",
+    "original_faces": 53994,
+    "faces": 13290
+  },
+  {
+    "file": "so101/assets/under_arm_so101_v1.stl",
+    "original_faces": 39516,
+    "faces": 9456
+  },
+  {
+    "file": "so101/assets/rotation_pitch_so101_v1.stl",
+    "original_faces": 17672,
+    "faces": 6896
+  },
+  {
+    "file": "so101/assets/motor_holder_so101_wrist_v1.stl",
+    "original_faces": 21042,
+    "faces": 4654
+  },
+  {
+    "file": "so101/assets/sts3215_03a_no_horn_v1.stl",
+    "original_faces": 17316,
+    "faces": 6368
+  },
+  {
+    "file": "so101/assets/base_so101_v2.stl",
+    "original_faces": 9430,
+    "faces": 1760
+  },
+  {
+    "file": "so101/assets/wrist_roll_follower_so101_camera_mount.stl",
+    "original_faces": 2456,
+    "faces": 1500
+  },
+  {
+    "file": "nvidia/tray.obj",
+    "original_faces": 29332,
+    "faces": 3182
+  },
+  {
+    "file": "nvidia/box.obj",
+    "original_faces": 7464,
+    "faces": 2985
+  }
+]

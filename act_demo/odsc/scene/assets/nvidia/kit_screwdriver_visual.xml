@@ -1,0 +1,4 @@
+<mujoco>
+  <geom type="mesh" mesh="kit_screwdriver_0" material="kit_screwdriver_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_screwdriver_1" material="kit_screwdriver_1_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

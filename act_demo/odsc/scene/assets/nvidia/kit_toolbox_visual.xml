@@ -1,0 +1,10 @@
+<mujoco>
+  <geom type="mesh" mesh="kit_toolbox_0" material="kit_toolbox_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_1" material="kit_toolbox_1_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_2" material="kit_toolbox_2_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_3" material="kit_toolbox_3_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_4" material="kit_toolbox_4_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_5" material="kit_toolbox_5_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_6" material="kit_toolbox_6_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_toolbox_7" material="kit_toolbox_7_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

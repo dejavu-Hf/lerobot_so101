@@ -1,0 +1,276 @@
+[
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/handTool_socket_1_2in_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_socket",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.015167864970862865,
+        -0.015167864970862865,
+        -0.0223968063146458
+      ],
+      [
+        0.015167864970862865,
+        0.015167864970862865,
+        0.0223968063146458
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_socket_0.obj",
+        "material": "m_opaque__metal__steelClean_a01",
+        "triangles": 5304,
+        "albedo_retained": true
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/handTool_screwdriver_slotted_4mm_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_screwdriver",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.07401400804519653,
+        -0.013618681579828262,
+        -0.012999057304114103
+      ],
+      [
+        0.07401400804519653,
+        0.013618681579828262,
+        0.012999057304114103
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_screwdriver_0.obj",
+        "material": "m_opaque__metal__screwdriver_slotted_4mm_a01",
+        "triangles": 2816,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "kit_screwdriver_1.obj",
+        "material": "m_opaque__plastic__screwdriver_slotted_4mm_a01",
+        "triangles": 41158,
+        "albedo_retained": true
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/misc_tape_refill_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_tape",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.027463536709547043,
+        -0.00951363891363144,
+        -0.02746282983571291
+      ],
+      [
+        0.027463536709547043,
+        0.00951363891363144,
+        0.02746282983571291
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_tape_0.obj",
+        "material": "m_opaque__vinil__refill_tape_a01",
+        "triangles": 3032,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_tape_1.obj",
+        "material": "m_opaque__plastic__glossy_white_a01",
+        "triangles": 6656,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "kit_tape_2.obj",
+        "material": "m_opaque__vinil__refill_sticker_a01",
+        "triangles": 66,
+        "albedo_retained": true
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/hardware_bracket_smallCorner_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_bracket",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.011402726173400879,
+        -0.011297725606709719,
+        -0.008973140735179186
+      ],
+      [
+        0.011402726173400879,
+        0.011297725606709719,
+        0.008973140735179186
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_bracket_0.obj",
+        "material": "m_opaque__metal__aluminum_a01",
+        "triangles": 6186,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "kit_bracket_1.obj",
+        "material": "m_opaque__metal__steel_a01",
+        "triangles": 104788,
+        "albedo_retained": true
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/storage_basket_plastic_mini_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_basket",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.07034624367952347,
+        -0.08453173190355301,
+        0.0
+      ],
+      [
+        0.07034624367952347,
+        0.08453173190355301,
+        0.08749066293239594
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_basket_0.obj",
+        "material": "m_opaque__plastic__orange_light_a01",
+        "triangles": 4596,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_basket_1.obj",
+        "material": "m_opaque__plastic__orange_light_a01",
+        "triangles": 156486,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_basket_2.obj",
+        "material": "m_opaque__plastic__orange_light_a01",
+        "triangles": 4596,
+        "albedo_retained": false
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/storage_toolbox_carry_hardCase_b01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_toolbox",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.16349754994735122,
+        -0.22802889347076416,
+        -0.043044062331318855
+      ],
+      [
+        0.16349754994735122,
+        0.22802889347076416,
+        0.043044062331318855
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_toolbox_0.obj",
+        "material": "m_opaque__plastic__black_scratches_a01",
+        "triangles": 69653,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_toolbox_1.obj",
+        "material": "m_opaque__plastic__matte_black_a01",
+        "triangles": 6527,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_toolbox_2.obj",
+        "material": "m_opaque__plastic__black_scratches_a01",
+        "triangles": 1176,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_toolbox_3.obj",
+        "material": "m_opaque__metal__steel_stainless_a01",
+        "triangles": 932,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "kit_toolbox_4.obj",
+        "material": "m_opaque__plastic__black_scratches_a01",
+        "triangles": 103773,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_toolbox_5.obj",
+        "material": "m_opaque__plastic__matte_black_a01",
+        "triangles": 6525,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "kit_toolbox_6.obj",
+        "material": "m_opaque__metal__steel_a01",
+        "triangles": 4320,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "kit_toolbox_7.obj",
+        "material": "m_opaque__plastic__black_scratches_a01",
+        "triangles": 1176,
+        "albedo_retained": false
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/kitchenware_tray_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "kit_output_tray",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.1336558610200882,
+        -0.22484087944030762,
+        0.0
+      ],
+      [
+        0.1336558610200882,
+        0.22484087944030762,
+        0.0713607668876648
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered at native scale (1.0); albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "kit_output_tray_0.obj",
+        "material": "m_opaque__plastic__tray_a01",
+        "triangles": 6152,
+        "albedo_retained": true
+      }
+    ]
+  }
+]

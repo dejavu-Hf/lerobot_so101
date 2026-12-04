@@ -1,0 +1,54 @@
+<mujoco>
+  <asset>
+    <texture name="kit_socket_0_tex" type="2d" file="nvidia/kit_socket_0.png" />
+    <material name="kit_socket_0_mat" specular="0.12" shininess="0.12" texture="kit_socket_0_tex" rgba="1 1 1 1" />
+    <mesh name="kit_socket_0" file="nvidia/kit_socket_0.obj" />
+    <texture name="kit_screwdriver_0_tex" type="2d" file="nvidia/kit_screwdriver_0.png" />
+    <material name="kit_screwdriver_0_mat" specular="0.12" shininess="0.12" texture="kit_screwdriver_0_tex" rgba="1 1 1 1" />
+    <mesh name="kit_screwdriver_0" file="nvidia/kit_screwdriver_0.obj" />
+    <texture name="kit_screwdriver_1_tex" type="2d" file="nvidia/kit_screwdriver_1.png" />
+    <material name="kit_screwdriver_1_mat" specular="0.35" shininess="0.4" texture="kit_screwdriver_1_tex" rgba="1 1 1 1" />
+    <mesh name="kit_screwdriver_1" file="nvidia/kit_screwdriver_1.obj" />
+    <material name="kit_tape_0_mat" specular="0.12" shininess="0.12" rgba="0.72548807 0.69019645 0.4274511 1" />
+    <mesh name="kit_tape_0" file="nvidia/kit_tape_0.obj" />
+    <texture name="kit_tape_1_tex" type="2d" file="nvidia/kit_tape_1.png" />
+    <material name="kit_tape_1_mat" specular="0.35" shininess="0.4" texture="kit_tape_1_tex" rgba="1 1 1 1" />
+    <mesh name="kit_tape_1" file="nvidia/kit_tape_1.obj" />
+    <texture name="kit_tape_2_tex" type="2d" file="nvidia/kit_tape_2.png" />
+    <material name="kit_tape_2_mat" specular="0.12" shininess="0.12" texture="kit_tape_2_tex" rgba="1 1 1 1" />
+    <mesh name="kit_tape_2" file="nvidia/kit_tape_2.obj" />
+    <texture name="kit_bracket_0_tex" type="2d" file="nvidia/kit_bracket_0.png" />
+    <material name="kit_bracket_0_mat" specular="0.12" shininess="0.12" texture="kit_bracket_0_tex" rgba="1 1 1 1" />
+    <mesh name="kit_bracket_0" file="nvidia/kit_bracket_0.obj" />
+    <texture name="kit_bracket_1_tex" type="2d" file="nvidia/kit_bracket_1.png" />
+    <material name="kit_bracket_1_mat" specular="0.12" shininess="0.12" texture="kit_bracket_1_tex" rgba="1 1 1 1" />
+    <mesh name="kit_bracket_1" file="nvidia/kit_bracket_1.obj" />
+    <material name="kit_basket_0_mat" specular="0.35" shininess="0.4" rgba="0.84541255 0.6375498 0.33336374 1" />
+    <mesh name="kit_basket_0" file="nvidia/kit_basket_0.obj" />
+    <material name="kit_basket_1_mat" specular="0.35" shininess="0.4" rgba="0.84541255 0.6375498 0.33336374 1" />
+    <mesh name="kit_basket_1" file="nvidia/kit_basket_1.obj" />
+    <material name="kit_basket_2_mat" specular="0.35" shininess="0.4" rgba="0.84541255 0.6375498 0.33336374 1" />
+    <mesh name="kit_basket_2" file="nvidia/kit_basket_2.obj" />
+    <material name="kit_toolbox_0_mat" specular="0.35" shininess="0.4" rgba="0.113724984 0.11372555 0.113725506 1" />
+    <mesh name="kit_toolbox_0" file="nvidia/kit_toolbox_0.obj" />
+    <material name="kit_toolbox_1_mat" specular="0.35" shininess="0.4" rgba="0.113724984 0.11372555 0.113725506 1" />
+    <mesh name="kit_toolbox_1" file="nvidia/kit_toolbox_1.obj" />
+    <material name="kit_toolbox_2_mat" specular="0.35" shininess="0.4" rgba="0.113724984 0.11372555 0.113725506 1" />
+    <mesh name="kit_toolbox_2" file="nvidia/kit_toolbox_2.obj" />
+    <texture name="kit_toolbox_3_tex" type="2d" file="nvidia/kit_toolbox_3.png" />
+    <material name="kit_toolbox_3_mat" specular="0.12" shininess="0.12" texture="kit_toolbox_3_tex" rgba="1 1 1 1" />
+    <mesh name="kit_toolbox_3" file="nvidia/kit_toolbox_3.obj" />
+    <material name="kit_toolbox_4_mat" specular="0.35" shininess="0.4" rgba="0.113724984 0.11372555 0.113725506 1" />
+    <mesh name="kit_toolbox_4" file="nvidia/kit_toolbox_4.obj" />
+    <material name="kit_toolbox_5_mat" specular="0.35" shininess="0.4" rgba="0.113724984 0.11372555 0.113725506 1" />
+    <mesh name="kit_toolbox_5" file="nvidia/kit_toolbox_5.obj" />
+    <texture name="kit_toolbox_6_tex" type="2d" file="nvidia/kit_toolbox_6.png" />
+    <material name="kit_toolbox_6_mat" specular="0.12" shininess="0.12" texture="kit_toolbox_6_tex" rgba="1 1 1 1" />
+    <mesh name="kit_toolbox_6" file="nvidia/kit_toolbox_6.obj" />
+    <material name="kit_toolbox_7_mat" specular="0.35" shininess="0.4" rgba="0.113724984 0.11372555 0.113725506 1" />
+    <mesh name="kit_toolbox_7" file="nvidia/kit_toolbox_7.obj" />
+    <texture name="kit_output_tray_0_tex" type="2d" file="nvidia/kit_output_tray_0.png" />
+    <material name="kit_output_tray_0_mat" specular="0.35" shininess="0.4" texture="kit_output_tray_0_tex" rgba="1 1 1 1" />
+    <mesh name="kit_output_tray_0" file="nvidia/kit_output_tray_0.obj" />
+  </asset>
+</mujoco>

@@ -1,0 +1,156 @@
+[
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/box_cube_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "box",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.052857546135783195,
+        -0.052593979984521866,
+        -0.05262477323412895
+      ],
+      [
+        0.052857546135783195,
+        0.052593979984521866,
+        0.05262477323412895
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered and uniformly resized; albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "box_0.obj",
+        "material": "opaque__cardboard__unique_box_cube_a",
+        "triangles": 4269,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "box_1.obj",
+        "material": "opaque__cardboard__unique_border_a",
+        "triangles": 1643,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "box_2.obj",
+        "material": "opaque__nylon__unique_tape_decal_a",
+        "triangles": 1552,
+        "albedo_retained": true
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/dishware_plastic_tray_a01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "tray",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.12785518169403076,
+        -0.13499999046325684,
+        0.0
+      ],
+      [
+        0.12785518169403076,
+        0.13499999046325684,
+        0.021272641271352755
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered and uniformly resized; albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "tray_0.obj",
+        "material": "m_opaque__plastic__blue_a01",
+        "triangles": 29332,
+        "albedo_retained": false
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/paint_container_bottle_green_a03",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "bottle",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.0255806902423501,
+        -0.025123758241534233,
+        -0.04613750585122034
+      ],
+      [
+        0.0255806902423501,
+        0.025123758241534233,
+        0.04613750585122034
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered and uniformly resized; albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "bottle_0.obj",
+        "material": "m_opaque__glass__paint_container_bottle_a01",
+        "triangles": 11608,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "bottle_1.obj",
+        "material": "m_opaque__plastic__paint_container_bottle_a01",
+        "triangles": 21436,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "bottle_2.obj",
+        "material": "m_opaque__paper__paint_container_bottle_a01",
+        "triangles": 1820,
+        "albedo_retained": true
+      }
+    ]
+  },
+  {
+    "source": "https://huggingface.co/datasets/nvidia/simready-assets/tree/524747d9b5e1f21b5b18b56041788c01d745f1a1/table_packing_heavyduty_c01",
+    "author": "NVIDIA",
+    "license": "CC-BY-4.0",
+    "alias": "bench",
+    "uniform_scale": 1.0,
+    "bounds_m": [
+      [
+        -0.9334496855735779,
+        -0.6097406446933746,
+        -0.49702611565589905
+      ],
+      [
+        0.9334496855735779,
+        0.6097406446933746,
+        0.49702611565589905
+      ]
+    ],
+    "changes": "USD transforms applied; triangulated with face-varying UVs and material subsets retained; centered and uniformly resized; albedo maps resized to <=1024px. Scalar material appearance approximated in MuJoCo. MDL, normal and ORM maps are not rendered. Collision/mass authored separately.",
+    "parts": [
+      {
+        "mesh": "bench_0.obj",
+        "material": "opaque__wood__laminate_gray_a",
+        "triangles": 264,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "bench_1.obj",
+        "material": "opaque__metal__painted_white_glossy_a",
+        "triangles": 63638,
+        "albedo_retained": false
+      },
+      {
+        "mesh": "bench_2.obj",
+        "material": "opaque__metal__glossy_a",
+        "triangles": 34248,
+        "albedo_retained": true
+      },
+      {
+        "mesh": "bench_3.obj",
+        "material": "opaque__wood__pressed_a",
+        "triangles": 444,
+        "albedo_retained": true
+      }
+    ]
+  }
+]

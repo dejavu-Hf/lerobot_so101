@@ -1,0 +1,56 @@
+<mujoco model="SO-101 tabletop pick and place">
+  <include file="so101_new_calib.xml"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" iterations="50"/>
+  <size memory="64M"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight diffuse=".75 .75 .75" ambient=".35 .35 .35"/>
+  </visual>
+  <default>
+    <default class="pick_object">
+      <geom contype="1" conaffinity="1" friction="1 .01 .001" solref=".012 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos=".2 -.4 1.1" dir="0 0 -1"/>
+    <geom name="floor" type="plane" pos="0 0 -.075" size="1 1 .1" rgba=".23 .29 .35 1"/>
+    <geom name="table" type="box" pos=".16 0 -.03" size=".48 .38 .03" rgba=".58 .47 .34 1"/>
+    <body name="scene_target" pos=".23 .03 .10"/>
+    <camera name="overview" mode="targetbody" target="scene_target" pos=".71 -.60 .56" fovy="49"/>
+    <camera name="top" pos=".24 0 .64" xyaxes="0 1 0 -1 0 0" fovy="52"/>
+    <camera name="front" mode="targetbody" target="scene_target" pos=".54 -.56 .30" fovy="46"/>
+    <geom name="pick_zone" type="box" pos=".215 -.057 .0005" size=".055 .055 .0005"
+          rgba=".30 .39 .50 1" contype="0" conaffinity="0"/>
+
+    <body name="mug" pos=".215 -.057 .02415">
+      <freejoint name="mug_free"/>
+      <geom class="pick_object" type="cylinder" pos="0 0 -.01955" size=".01955 .00345" mass=".010" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="box" pos=".01725 0 .00115" size=".0023 .0184 .01955" mass=".003" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="box" pos="-.01725 0 .00115" size=".0023 .0184 .01955" mass=".003" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="box" pos="0 .01725 .00115" size=".01495 .0023 .01955" mass=".003" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="box" pos="0 -.01725 .00115" size=".01495 .0023 .01955" mass=".003" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="capsule" fromto="0 .01955 .01495 0 .0322 .01265" size=".002875" mass=".001" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="capsule" fromto="0 .0322 .01265 0 .0322 -.0092" size=".002875" mass=".001" rgba=".83 .41 .24 1"/>
+      <geom class="pick_object" type="capsule" fromto="0 .0322 -.0092 0 .01955 -.01265" size=".002875" mass=".001" rgba=".83 .41 .24 1"/>
+    </body>
+    <body name="cube" pos=".26 -.13 .0184">
+      <freejoint name="cube_free"/>
+      <geom class="pick_object" type="box" size=".0161 .0161 .0161" mass=".021" rgba=".76 .23 .26 1"/>
+    </body>
+    <body name="bottle" pos=".28 -.048 .03335">
+      <freejoint name="bottle_free"/>
+      <geom class="pick_object" type="cylinder" size=".01495 .03105" mass=".024" rgba=".28 .63 .76 1"/>
+      <geom class="pick_object" type="cylinder" pos="0 0 .0345" size=".0092 .0046" mass=".003" rgba=".16 .28 .38 1"/>
+    </body>
+    <body name="block" pos=".19 -.14 .0138">
+      <freejoint name="block_free"/>
+      <geom class="pick_object" type="box" size=".0299 .0138 .0115" mass=".028" rgba=".82 .65 .20 1"/>
+    </body>
+
+    <body name="plate" mocap="true" pos=".215 .080 0">
+      <geom name="plate_floor" type="cylinder" pos="0 0 .004" size=".065 .004" rgba=".16 .61 .48 1"/>
+      <geom name="plate_rim" type="cylinder" pos="0 0 .008" size=".07 .001" rgba=".28 .74 .58 1"
+            contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,58 @@
+<mujoco model="SO-101 tabletop pick and place">
+  <include file="so101_new_calib.xml"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" iterations="50"/>
+  <size memory="64M"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight diffuse=".75 .75 .75" ambient=".35 .35 .35"/>
+  </visual>
+  <default>
+    <default class="pick_object">
+      <geom contype="1" conaffinity="1" friction="1 .01 .001" solref=".012 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos=".2 -.4 1.1" dir="0 0 -1"/>
+    <geom name="floor" type="plane" pos="0 0 -.075" size="1 1 .1" rgba=".23 .29 .35 1"/>
+    <geom name="table" type="box" pos=".16 0 -.03" size=".48 .38 .03" rgba=".58 .47 .34 1"/>
+    <body name="scene_target" pos=".23 .03 .10"/>
+    <camera name="overview" mode="targetbody" target="scene_target" pos=".71 -.60 .56" fovy="49"/>
+    <camera name="top" pos=".24 0 .64" xyaxes="0 1 0 -1 0 0" fovy="52"/>
+    <camera name="front" mode="targetbody" target="scene_target" pos=".54 -.56 .30" fovy="46"/>
+    <geom name="pick_zone" type="box" pos=".215 -.057 .0005" size=".055 .055 .0005"
+          rgba=".30 .39 .50 1" contype="0" conaffinity="0"/>
+
+    <body name="sponge" pos=".208 -.049 .016">
+      <freejoint name="sponge_free"/>
+      <geom class="pick_object" type="box" size=".025 .014 .014" mass=".018" rgba=".94 .43 .10 1"/>
+      <geom type="box" pos="0 0 .012" size=".0251 .0141 .0021" mass="0"
+            contype="0" conaffinity="0" rgba=".18 .33 .16 1"/>
+    </body>
+    <body name="eraser" pos=".207 -.123 .015">
+      <freejoint name="eraser_free"/>
+      <geom class="pick_object" type="box" size=".022 .013 .013" mass=".035" rgba=".84 .24 .29 1"/>
+      <geom type="box" pos=".002 0 0" size=".009 .0131 .0131" mass="0"
+            contype="0" conaffinity="0" rgba=".95 .77 .67 1"/>
+    </body>
+    <body name="soap_case" pos=".274 -.049 .018">
+      <freejoint name="soap_case_free"/>
+      <geom class="pick_object" type="box" size=".026 .015 .016" mass=".043" rgba=".13 .46 .72 1"/>
+      <geom type="box" pos="0 0 .009" size=".0261 .0151 .0005" mass="0"
+            contype="0" conaffinity="0" rgba=".05 .25 .43 1"/>
+      <geom type="box" pos="0 0 .0161" size=".019 .010 .0002" mass="0"
+            contype="0" conaffinity="0" rgba=".36 .70 .89 1"/>
+    </body>
+    <body name="tissue_pack" pos=".27 -.123 .017">
+      <freejoint name="tissue_pack_free"/>
+      <geom class="pick_object" type="box" size=".025 .015 .015" mass=".026" rgba=".92 .74 .16 1"/>
+      <geom type="box" pos="0 0 .0151" size=".017 .005 .0002" mass="0"
+            contype="0" conaffinity="0" rgba=".98 .94 .78 1"/>
+    </body>
+
+    <body name="plate" mocap="true" pos=".215 .080 0">
+      <geom name="plate_floor" type="cylinder" pos="0 0 .004" size=".065 .004" rgba=".16 .61 .48 1"/>
+      <geom name="plate_rim" type="cylinder" pos="0 0 .008" size=".07 .001" rgba=".28 .74 .58 1"
+            contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>

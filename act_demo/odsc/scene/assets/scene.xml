@@ -1,0 +1,302 @@
+<mujoco model="ODSC five-object parts-kitting preview">
+  <include file="robot.xml" />
+  <include file="nvidia/materials.xml" />
+  <visual>
+    <global offwidth="1280" offheight="960" />
+    <quality shadowsize="4096" offsamples="4" />
+    <headlight ambient=".30 .30 .32" diffuse=".18 .18 .18" specular=".1 .1 .1" />
+    <rgba haze=".75 .79 .84 1" />
+    <map znear=".005" zfar="10" shadowclip="2" shadowscale="1.5" />
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1=".35 .44 .56" rgb2=".84 .87 .9" width="512" height="2048" />
+    <texture name="bench_tex" type="2d" file="workbench.png" />
+    <material name="bench" texture="bench_tex" texuniform="true" texrepeat="1 1" specular=".13" shininess=".1" />
+    <texture name="floor_tex" type="2d" builtin="checker" rgb1=".42 .45 .48" rgb2=".39 .42 .45" width="512" height="512" />
+    <material name="floor_mat" texture="floor_tex" texrepeat="3 3" texuniform="true" specular=".1" />
+    <material name="steel" rgba=".32 .35 .38 1" specular=".5" shininess=".45" />
+    <mesh name="bottle_collision" file="nvidia/bottle_0.obj" />
+    <texture name="concrete_tex" type="2d" file="concrete.png" />
+    <material name="concrete" texture="concrete_tex" texuniform="true" texrepeat="1 1" specular=".05" />
+    <texture name="station_label_tex" type="2d" file="station-label.png" />
+    <material name="station_label" texture="station_label_tex" texuniform="false" />
+    <texture name="goal_label_tex" type="2d" file="goal-label.png" />
+    <material name="goal_label" texture="goal_label_tex" texuniform="false" />
+    <texture name="kit-pick-label_tex" type="2d" file="kit-pick-label.png" />
+    <material name="kit-pick-label" texture="kit-pick-label_tex" texuniform="false" specular=".08" shininess=".1" />
+    <texture name="kit-output-label_tex" type="2d" file="kit-output-label.png" />
+    <material name="kit-output-label" texture="kit-output-label_tex" texuniform="false" specular=".08" shininess=".1" />
+    <texture name="kit-parking-label_tex" type="2d" file="kit-parking-label.png" />
+    <material name="kit-parking-label" texture="kit-parking-label_tex" texuniform="false" specular=".08" shininess=".1" />
+    <texture name="kit_esd_tex" type="2d" file="kit-esd-mat.png" />
+    <material name="kit_esd" texture="kit_esd_tex" texuniform="false" specular=".08" shininess=".1" />
+    <material name="kit_ring" rgba=".98 .73 .12 1" specular=".05" />
+    <material name="kit_hint" rgba=".32 .38 .42 1" specular=".05" />
+    <mesh name="kit_socket_contact_0" file="nvidia/kit_socket_contact_0.obj" />
+    <mesh name="kit_screwdriver_contact_0" file="nvidia/kit_screwdriver_contact_0.obj" />
+    <mesh name="kit_screwdriver_contact_1" file="nvidia/kit_screwdriver_contact_1.obj" />
+    <mesh name="kit_bracket_contact_0" file="nvidia/kit_bracket_contact_0.obj" />
+    <mesh name="kit_bracket_contact_1" file="nvidia/kit_bracket_contact_1.obj" />
+    <mesh name="kit_bracket_contact_2" file="nvidia/kit_bracket_contact_2.obj" />
+    <mesh name="kit_bracket_contact_3" file="nvidia/kit_bracket_contact_3.obj" />
+    <mesh name="kit_bracket_contact_4" file="nvidia/kit_bracket_contact_4.obj" />
+    <mesh name="kit_bracket_contact_5" file="nvidia/kit_bracket_contact_5.obj" />
+    <mesh name="kit_bracket_contact_6" file="nvidia/kit_bracket_contact_6.obj" />
+    <mesh name="kit_bracket_contact_7" file="nvidia/kit_bracket_contact_7.obj" />
+    <mesh name="kit_bracket_contact_8" file="nvidia/kit_bracket_contact_8.obj" />
+    <mesh name="kit_bracket_contact_9" file="nvidia/kit_bracket_contact_9.obj" />
+    <material name="kit_liner" rgba=".075 .090 .11 1" specular=".04" shininess=".05" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="-.3 -.4 1.15" dir=".25 .25 -1" directional="true" castshadow="true" diffuse=".55 .53 .50" specular=".22 .22 .22" />
+    <light name="fill" pos=".7 .35 .9" dir="-.3 -.2 -1" directional="true" castshadow="false" diffuse=".25 .27 .30" specular=".1 .1 .1" />
+    <camera name="overview" pos="0.86 -0.84 0.76" xyaxes="0.8363142149901729 0.5482504298268912 -0.0 -0.3033992996143122 0.4628124909370863 0.8329186414207298" fovy="49" />
+    <camera name="top" pos="0.48 -0.48 0.68" xyaxes="0.9163614028724535 0.4003520692161204 -0.0 -0.30284771032180013 0.6931847591810094 0.654047516616346" fovy="48" />
+    <body name="workbench" pos=".12 .06 -.4970261157">
+      <include file="nvidia/bench_visual.xml" />
+      <inertial pos="0 0 0" mass="40" diaginertia="8 14 16" />
+    </body>
+    <geom name="table" type="box" pos=".12 .06 -.02" size=".91 .58 .02" group="3" friction=".8 .01 .001" />
+    <geom name="floor" type="plane" pos="0 0 -1.0" size="5 5 .01" material="concrete" />
+    <geom name="wall" type="box" pos="0 2.1 .1" size="4 .025 1.1" rgba=".77 .78 .79 1" />
+    <geom type="cylinder" size=".0035 .002" pos="-0.035 -0.025 .002" material="steel" contype="0" conaffinity="0" />
+    <geom type="cylinder" size=".0035 .002" pos="-0.035 0.025 .002" material="steel" contype="0" conaffinity="0" />
+    <geom type="cylinder" size=".0035 .002" pos="0.035 -0.025 .002" material="steel" contype="0" conaffinity="0" />
+    <geom type="cylinder" size=".0035 .002" pos="0.035 0.025 .002" material="steel" contype="0" conaffinity="0" />
+    <geom type="capsule" size=".0028" fromto="-0.03 0.04 0.035 -0.045 0.08 0.01" rgba=".045 .047 .05 1" contype="0" conaffinity="0" />
+    <geom type="capsule" size=".0028" fromto="-0.045 0.08 0.01 -0.06 0.14 0.004" rgba=".045 .047 .05 1" contype="0" conaffinity="0" />
+    <geom type="capsule" size=".0028" fromto="-0.06 0.14 0.004 -0.075 0.3 0.004" rgba=".045 .047 .05 1" contype="0" conaffinity="0" />
+    <geom type="capsule" size=".0028" fromto="-0.075 0.3 0.004 -0.08 0.55 0.004" rgba=".045 .047 .05 1" contype="0" conaffinity="0" />
+    <geom type="capsule" size=".0028" fromto="-0.08 0.55 0.004 -0.09 0.64 -0.04" rgba=".045 .047 .05 1" contype="0" conaffinity="0" />
+    <geom type="capsule" size=".0028" fromto="-0.09 0.64 -0.04 -0.09 0.66 -0.35" rgba=".045 .047 .05 1" contype="0" conaffinity="0" />
+    <camera name="wide" pos="1.6 -1.8 1.22" xyaxes="0.7732276700250479 0.6341285124544044 -0.0 -0.32187733203357904 0.39248268228610605 0.8615987042866583" fovy="49" />
+    <geom name="pickup_mat" type="box" pos=".245 -.095 .002" size=".17 .185 .002" material="kit_esd" friction=".8 .01 .001" group="2" />
+    <geom name="parking_mat" type="box" pos=".52 .07 .002" size=".125 .29 .002" material="kit_esd" friction=".8 .01 .001" group="2" />
+    <geom name="pick_label" type="box" pos=".245 -.307 .0003" size=".13 .022 .0003" material="kit-pick-label" contype="0" conaffinity="0" group="2" />
+    <geom name="output_label" type="box" pos=".16 .405 .0003" size=".12 .017 .0003" material="kit-output-label" contype="0" conaffinity="0" group="2" />
+    <geom name="parking_label" type="box" pos=".52 -.253 .0003" size=".125 .018 .0003" material="kit-parking-label" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.5707963267948966" pos="0.244 -0.16 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.832595714594046" pos="0.242500736356719 -0.1486119620154891 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.0943951023931953" pos="0.23810511776651533 -0.138 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.356194490192345" pos="0.2311126983722081 -0.1288873016277919 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.617993877991494" pos="0.222 -0.12189488223348471 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.8797932657906435" pos="0.21138803798451095 -0.117499263643281 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.141592653589793" pos="0.2 -0.116 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.4033920413889422" pos="0.1886119620154891 -0.117499263643281 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.665191429188092" pos="0.17800000000000002 -0.1218948822334847 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.9269908169872414" pos="0.16888730162779192 -0.1288873016277919 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.1887902047863905" pos="0.16189488223348472 -0.13799999999999998 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.4505895925855405" pos="0.157499263643281 -0.14861196201548907 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.71238898038469" pos="0.15600000000000003 -0.16 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.974188368183839" pos="0.157499263643281 -0.1713880379845109 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.235987755982988" pos="0.1618948822334847 -0.182 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.497787143782137" pos="0.16888730162779192 -0.19111269837220807 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.759586531581287" pos="0.178 -0.1981051177665153 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.021385919380436" pos="0.18861196201548908 -0.202500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.283185307179586" pos="0.2 -0.20400000000000001 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.544984694978735" pos="0.2113880379845109 -0.202500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.8067840827778845" pos="0.22199999999999998 -0.19810511776651532 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.0685834705770345" pos="0.2311126983722081 -0.1911126983722081 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.330382858376184" pos="0.2381051177665153 -0.18200000000000002 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.592182246175333" pos="0.242500736356719 -0.17138803798451097 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.5707963267948966" pos="0.33399999999999996 -0.18 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.832595714594046" pos="0.332500736356719 -0.1686119620154891 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.0943951023931953" pos="0.3281051177665153 -0.158 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.356194490192345" pos="0.32111269837220807 -0.1488873016277919 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.617993877991494" pos="0.312 -0.1418948822334847 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.8797932657906435" pos="0.3013880379845109 -0.137499263643281 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.141592653589793" pos="0.29 -0.136 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.4033920413889422" pos="0.2786119620154891 -0.137499263643281 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.665191429188092" pos="0.268 -0.14189488223348468 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.9269908169872414" pos="0.2588873016277919 -0.1488873016277919 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.1887902047863905" pos="0.25189488223348466 -0.15799999999999997 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.4505895925855405" pos="0.24749926364328098 -0.16861196201548906 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.71238898038469" pos="0.246 -0.18 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.974188368183839" pos="0.24749926364328098 -0.1913880379845109 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.235987755982988" pos="0.25189488223348466 -0.20199999999999999 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.497787143782137" pos="0.2588873016277919 -0.21111269837220806 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.759586531581287" pos="0.26799999999999996 -0.21810511776651528 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.021385919380436" pos="0.27861196201548905 -0.222500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.283185307179586" pos="0.29 -0.22399999999999998 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.544984694978735" pos="0.30138803798451086 -0.222500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.8067840827778845" pos="0.31199999999999994 -0.2181051177665153 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.0685834705770345" pos="0.32111269837220807 -0.21111269837220809 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.330382858376184" pos="0.3281051177665153 -0.202 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.592182246175333" pos="0.33250073635671895 -0.19138803798451093 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.5707963267948966" pos="0.294 -0.08 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.832595714594046" pos="0.292500736356719 -0.0686119620154891 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.0943951023931953" pos="0.2881051177665153 -0.05800000000000001 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.356194490192345" pos="0.2811126983722081 -0.04888730162779192 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.617993877991494" pos="0.272 -0.041894882233484705 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.8797932657906435" pos="0.26138803798451093 -0.037499263643281 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.141592653589793" pos="0.25 -0.036000000000000004 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.4033920413889422" pos="0.2386119620154891 -0.037499263643280996 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.665191429188092" pos="0.228 -0.0418948822334847 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.9269908169872414" pos="0.2188873016277919 -0.04888730162779191 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.1887902047863905" pos="0.2118948822334847 -0.05799999999999999 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.4505895925855405" pos="0.207499263643281 -0.06861196201548908 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.71238898038469" pos="0.20600000000000002 -0.08 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.974188368183839" pos="0.207499263643281 -0.0913880379845109 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.235987755982988" pos="0.21189488223348468 -0.10199999999999998 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.497787143782137" pos="0.2188873016277919 -0.11111269837220808 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.759586531581287" pos="0.22799999999999998 -0.11810511776651529 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.021385919380436" pos="0.23861196201548907 -0.12250073635671899 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.283185307179586" pos="0.25 -0.124 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.544984694978735" pos="0.2613880379845109 -0.12250073635671901 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.8067840827778845" pos="0.27199999999999996 -0.11810511776651532 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.0685834705770345" pos="0.2811126983722081 -0.1111126983722081 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.330382858376184" pos="0.28810511776651526 -0.10200000000000002 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.592182246175333" pos="0.29250073635671897 -0.09138803798451095 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.5707963267948966" pos="0.354 0.02 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.832595714594046" pos="0.352500736356719 0.03138803798451091 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.0943951023931953" pos="0.3481051177665153 0.041999999999999996 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.356194490192345" pos="0.3411126983722081 0.05111269837220808 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.617993877991494" pos="0.332 0.058105117766515293 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.8797932657906435" pos="0.32138803798451093 0.062500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.141592653589793" pos="0.31 0.064 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.4033920413889422" pos="0.2986119620154891 0.062500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.665191429188092" pos="0.28800000000000003 0.05810511776651531 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.9269908169872414" pos="0.2788873016277919 0.051112698372208096 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.1887902047863905" pos="0.2718948822334847 0.04200000000000001 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.4505895925855405" pos="0.267499263643281 0.031388037984510925 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.71238898038469" pos="0.266 0.020000000000000007 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.974188368183839" pos="0.26749926364328097 0.008611962015489106 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.235987755982988" pos="0.2718948822334847 -0.0019999999999999844 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.497787143782137" pos="0.2788873016277919 -0.01111269837220807 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.759586531581287" pos="0.288 -0.01810511776651529 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.021385919380436" pos="0.29861196201548906 -0.02250073635671899 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.283185307179586" pos="0.31 -0.023999999999999997 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.544984694978735" pos="0.3213880379845109 -0.022500736356719005 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.8067840827778845" pos="0.33199999999999996 -0.018105117766515317 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.0685834705770345" pos="0.3411126983722081 -0.011112698372208095 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.330382858376184" pos="0.3481051177665153 -0.002000000000000019 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.592182246175333" pos="0.35250073635671897 0.008611962015489052 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.5707963267948966" pos="0.23399999999999999 0.03 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 1.832595714594046" pos="0.232500736356719 0.04138803798451091 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.0943951023931953" pos="0.22810511776651532 0.05199999999999999 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.356194490192345" pos="0.2211126983722081 0.061112698372208084 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.617993877991494" pos="0.212 0.06810511776651529 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 2.8797932657906435" pos="0.20138803798451094 0.072500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.141592653589793" pos="0.19 0.074 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.4033920413889422" pos="0.1786119620154891 0.072500736356719 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.665191429188092" pos="0.168 0.0681051177665153 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 3.9269908169872414" pos="0.1588873016277919 0.06111269837220809 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.1887902047863905" pos="0.1518948822334847 0.05200000000000001 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.4505895925855405" pos="0.147499263643281 0.04138803798451092 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.71238898038469" pos="0.14600000000000002 0.030000000000000006 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 4.974188368183839" pos="0.147499263643281 0.018611962015489106 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.235987755982988" pos="0.15189488223348468 0.008000000000000014 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.497787143782137" pos="0.1588873016277919 -0.0011126983722080722 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 5.759586531581287" pos="0.16799999999999998 -0.00810511776651529 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.021385919380436" pos="0.17861196201548907 -0.012500736356718993 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.283185307179586" pos="0.19 -0.013999999999999999 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.544984694978735" pos="0.20138803798451088 -0.012500736356719007 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 6.8067840827778845" pos="0.21199999999999997 -0.008105117766515318 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.0685834705770345" pos="0.2211126983722081 -0.0011126983722080964 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.330382858376184" pos="0.2281051177665153 0.00799999999999998 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <geom type="box" size=".003 .0006 .00003" euler="0 0 7.592182246175333" pos="0.232500736356719 0.01861196201548905 .00405" material="kit_hint" contype="0" conaffinity="0" group="2" />
+    <body name="active_marker" pos=".25 -.08 .0046">
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 1.5707963267948966" pos="0.048 0.0 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 1.7671458676442586" pos="0.047077693459355065 0.009364335456774156 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 1.9634954084936207" pos="0.044346217560541766 0.01836880475352431 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 2.1598449493429825" pos="0.03991054139052217 0.026667371184940905 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 2.356194490192345" pos="0.033941125496954286 0.03394112549695428 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 2.552544031041707" pos="0.026667371184940912 0.03991054139052217 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 2.748893571891069" pos="0.01836880475352431 0.044346217560541766 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 2.945243112740431" pos="0.00936433545677416 0.047077693459355065 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 3.141592653589793" pos="2.9391523179536477e-18 0.048 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 3.3379421944391554" pos="-0.009364335456774153 0.047077693459355065 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 3.5342917352885173" pos="-0.018368804753524308 0.044346217560541766 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 3.730641276137879" pos="-0.026667371184940895 0.039910541390522185 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 3.9269908169872414" pos="-0.03394112549695428 0.033941125496954286 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 4.123340357836604" pos="-0.03991054139052218 0.026667371184940905 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 4.319689898685965" pos="-0.044346217560541766 0.018368804753524315 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 4.516039439535327" pos="-0.047077693459355065 0.009364335456774174 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 4.71238898038469" pos="-0.048 5.8783046359072955e-18 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 4.908738521234052" pos="-0.047077693459355065 -0.009364335456774162 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 5.105088062083414" pos="-0.04434621756054177 -0.018368804753524304 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 5.301437602932776" pos="-0.039910541390522185 -0.026667371184940895 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 5.497787143782138" pos="-0.03394112549695429 -0.03394112549695428 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 5.6941366846315" pos="-0.026667371184940905 -0.03991054139052217 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 5.890486225480862" pos="-0.018368804753524336 -0.04434621756054175 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 6.086835766330224" pos="-0.009364335456774175 -0.04707769345935506 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 6.283185307179586" pos="-8.817456953860942e-18 -0.048 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 6.4795348480289485" pos="0.009364335456774158 -0.047077693459355065 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 6.675884388878311" pos="0.018368804753524322 -0.04434621756054176 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 6.872233929727672" pos="0.026667371184940888 -0.039910541390522185 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 7.0685834705770345" pos="0.03394112549695427 -0.03394112549695429 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 7.264933011426397" pos="0.03991054139052217 -0.026667371184940905 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 7.461282552275758" pos="0.04434621756054175 -0.01836880475352434 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <geom type="box" size=".0035 .0009 .00003" euler="0 0 7.6576320931251205" pos="0.04707769345935506 -0.009364335456774179 0" material="kit_ring" contype="0" conaffinity="0" group="2" />
+      <inertial pos="0 0 0" mass=".001" diaginertia=".00001 .00001 .00001" />
+    </body>
+    <body name="item_bottle" pos="0.50 0 .05">
+      <freejoint name="item_bottle_free" />
+      <geom type="mesh" mesh="bottle_collision" name="bottle_contact" mass="0.07" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <include file="nvidia/bottle_visual.xml" />
+    </body>
+    <body name="item_socket" pos="0.50 0 .05">
+      <freejoint name="item_socket_free" />
+      <geom type="mesh" mesh="kit_socket_contact_0" name="kit_socket_contact_0" mass="0.055" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <include file="nvidia/kit_socket_visual.xml" />
+    </body>
+    <body name="item_screwdriver" pos="0.50 0 .05">
+      <freejoint name="item_screwdriver_free" />
+      <geom type="mesh" mesh="kit_screwdriver_contact_0" name="kit_screwdriver_contact_0" mass="0.04" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_screwdriver_contact_1" name="kit_screwdriver_contact_1" mass="0.04" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <include file="nvidia/kit_screwdriver_visual.xml" />
+    </body>
+    <body name="item_tape" pos="0.50 0 .05">
+      <freejoint name="item_tape_free" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.022 0 0.0" euler="0 -0.0 0" name="tape_contact_0" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.020325349715248308 0 0.008419035512031974" euler="0 -0.39269908169872414 0" name="tape_contact_1" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.015556349186104046 0 0.015556349186104042" euler="0 -0.7853981633974483 0" name="tape_contact_2" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.008419035512031976 0 0.020325349715248308" euler="0 -1.1780972450961724 0" name="tape_contact_3" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="1.3471114790620884e-18 0 0.022" euler="0 -1.5707963267948966 0" name="tape_contact_4" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.008419035512031974 0 0.020325349715248308" euler="0 -1.9634954084936207 0" name="tape_contact_5" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.015556349186104042 0 0.015556349186104046" euler="0 -2.356194490192345 0" name="tape_contact_6" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.020325349715248308 0 0.008419035512031978" euler="0 -2.748893571891069 0" name="tape_contact_7" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.022 0 2.694222958124177e-18" euler="0 -3.141592653589793 0" name="tape_contact_8" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.020325349715248308 0 -0.008419035512031972" euler="0 -3.5342917352885173 0" name="tape_contact_9" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.015556349186104048 0 -0.015556349186104042" euler="0 -3.9269908169872414 0" name="tape_contact_10" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-0.008419035512031986 0 -0.0203253497152483" euler="0 -4.319689898685965 0" name="tape_contact_11" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="-4.041334437186265e-18 0 -0.022" euler="0 -4.71238898038469 0" name="tape_contact_12" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.00841903551203198 0 -0.020325349715248305" euler="0 -5.105088062083414 0" name="tape_contact_13" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.01555634918610404 0 -0.015556349186104048" euler="0 -5.497787143782138 0" name="tape_contact_14" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="box" size=".0054 .0093 .0046" pos="0.0203253497152483 0 -0.008419035512031988" euler="0 -5.890486225480862 0" name="tape_contact_15" mass="0.00125" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <include file="nvidia/kit_tape_visual.xml" />
+    </body>
+    <body name="item_bracket" pos="0.50 0 .05">
+      <freejoint name="item_bracket_free" />
+      <geom type="mesh" mesh="kit_bracket_contact_0" name="kit_bracket_contact_0" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_1" name="kit_bracket_contact_1" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_2" name="kit_bracket_contact_2" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_3" name="kit_bracket_contact_3" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_4" name="kit_bracket_contact_4" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_5" name="kit_bracket_contact_5" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_6" name="kit_bracket_contact_6" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_7" name="kit_bracket_contact_7" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_8" name="kit_bracket_contact_8" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <geom type="mesh" mesh="kit_bracket_contact_9" name="kit_bracket_contact_9" mass="0.0008" condim="6" friction="1 .01 .001" solref=".008 1" group="3" />
+      <include file="nvidia/kit_bracket_visual.xml" />
+    </body>
+    <body name="output_basket" pos=".16 .235 0" euler="0 0 1.57079632679">
+      <include file="nvidia/kit_output_tray_visual.xml" />
+      <geom name="basket_floor" type="box" pos="0 0 .007" size=".110 .190 .005" group="2" material="kit_liner" friction=".8 .01 .001" solref=".015 1" />
+      <geom name="basket_left" type="box" pos="-.115 0 .034" size=".005 .195 .023" group="2" material="kit_liner" friction=".8 .01 .001" solref=".015 1" />
+      <geom name="basket_right" type="box" pos=".115 0 .034" size=".005 .195 .023" group="2" material="kit_liner" friction=".8 .01 .001" solref=".015 1" />
+      <geom name="basket_back" type="box" pos="0 .195 .034" size=".110 .005 .023" group="2" material="kit_liner" friction=".8 .01 .001" solref=".015 1" />
+      <geom name="basket_front" type="box" pos="0 -.195 .034" size=".110 .005 .023" group="2" material="kit_liner" friction=".8 .01 .001" solref=".015 1" />
+    </body>
+    <body name="toolbox" pos="-.32 .445 .0431" euler="0 0 1.57079632679">
+      <include file="nvidia/kit_toolbox_visual.xml" />
+      <inertial pos="0 0 0" mass="2.0" diaginertia=".04 .06 .08" />
+    </body>
+    <body name="packing_carton" pos=".58 .49 .053">
+      <include file="nvidia/box_visual.xml" />
+      <inertial pos="0 0 0" mass=".08" diaginertia=".00015 .00015 .00015" />
+    </body>
+    <camera name="inspection" pos="0.62 -0.59 0.49" xyaxes="0.8056510126494245 0.592390450477518 -0.0 -0.35070020322488404 0.47695227638584226 0.8059316928303465" fovy="35" />
+  </worldbody>
+  <include file="nvidia/kitting_materials.xml" />
+</mujoco>

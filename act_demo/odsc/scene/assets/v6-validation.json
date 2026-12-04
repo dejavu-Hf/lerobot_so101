@@ -1,0 +1,107 @@
+{
+  "scene_resets": {
+    "tested": 25,
+    "all_finite": true,
+    "max_grasp_point_ik_error_mm": 3.14
+  },
+  "scripted_contact_pilot": {
+    "tested": 5,
+    "successes": 5,
+    "scope": "one central layout C, seed 0, no jitter; this is not learned-policy evaluation",
+    "per_object": [
+      {
+        "success": true,
+        "object": "bottle",
+        "layout": "C",
+        "contained_in_basket": true,
+        "pose_ok": true,
+        "speed_mps": 0.015219938984859033,
+        "lift_m": 0.17835182255651738,
+        "max_spare_displacement_m": 0.00017285758664264188,
+        "object_xyz": [
+          0.16021749104397542,
+          0.23976539260833069,
+          0.05777212664777575
+        ],
+        "gripper": 1.2999974382048511,
+        "preview_only": true,
+        "seconds": 21.91
+      },
+      {
+        "success": true,
+        "object": "socket",
+        "layout": "C",
+        "contained_in_basket": true,
+        "pose_ok": true,
+        "speed_mps": 0.01253655201947073,
+        "lift_m": 0.20202847796861548,
+        "max_spare_displacement_m": 0.00020849627797324993,
+        "object_xyz": [
+          0.14899384913480906,
+          0.24227092745596499,
+          0.03395779112118573
+        ],
+        "gripper": 1.2999974382048443,
+        "preview_only": true,
+        "seconds": 4.1
+      },
+      {
+        "success": true,
+        "object": "screwdriver",
+        "layout": "C",
+        "contained_in_basket": true,
+        "pose_ok": true,
+        "speed_mps": 0.0005936211344939065,
+        "lift_m": 0.2088356573672996,
+        "max_spare_displacement_m": 0.00022470982664279284,
+        "object_xyz": [
+          0.15638983780150711,
+          0.21994550539657107,
+          0.020713196010564667
+        ],
+        "gripper": 1.2999969071363768,
+        "preview_only": true,
+        "seconds": 4.1
+      },
+      {
+        "success": true,
+        "object": "tape",
+        "layout": "C",
+        "contained_in_basket": true,
+        "pose_ok": true,
+        "speed_mps": 9.599632819855981e-16,
+        "lift_m": 0.20341987564562086,
+        "max_spare_displacement_m": 0.0001941518319539924,
+        "object_xyz": [
+          0.16875078508003777,
+          0.23246711798636677,
+          0.021295482749302458
+        ],
+        "gripper": 1.2999974285632545,
+        "preview_only": true,
+        "seconds": 4.06
+      },
+      {
+        "success": true,
+        "object": "bracket",
+        "layout": "C",
+        "contained_in_basket": true,
+        "pose_ok": true,
+        "speed_mps": 9.707509225745512e-16,
+        "lift_m": 0.20111966011079174,
+        "max_spare_displacement_m": 0.00021042308807998545,
+        "object_xyz": [
+          0.14461620973351041,
+          0.23755416272789273,
+          0.017945108144214496
+        ],
+        "gripper": 1.2999974357353141,
+        "preview_only": true,
+        "seconds": 4.2
+      }
+    ]
+  },
+  "learned_policy_trained": false,
+  "dataset_episodes_collected": 0,
+  "broader_contact_validation": "Required before collecting the proposed balanced 250-episode dataset."
+}

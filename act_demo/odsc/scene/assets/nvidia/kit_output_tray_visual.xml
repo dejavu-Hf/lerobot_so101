@@ -1,0 +1,3 @@
+<mujoco>
+  <geom type="mesh" mesh="kit_output_tray_0" material="kit_output_tray_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

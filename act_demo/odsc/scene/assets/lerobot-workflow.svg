@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="710" viewBox="0 0 1230 710" role="img" aria-labelledby="workflow-title workflow-desc">
+<title id="workflow-title">The complete LeRobot learning workflow</title>
+<desc id="workflow-desc">Follow steps 1 to 6: set up a robot and collect demonstrations, record synchronized LeRobot episodes, inspect the dataset, train ACT, share the checkpoint, and run and evaluate the policy. Feed failures back into better demonstrations. The workshop supplies the demonstrations and trained checkpoint; participants inspect the data and run the policy.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0acbb"/></marker></defs>
+<rect width="1230" height="710" rx="18" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="65" y="52" font-size="13" fill="#8a6a00" font-weight="700">DEMONSTRATIONS → DATA → POLICY → ACTION</text>
+<text x="65" y="96" font-size="30" fill="#1d2939" font-weight="700">One open workflow. A complete robot-learning loop.</text>
+<g fill="none" stroke="#a0acbb" stroke-width="2.5" marker-end="url(#arrow)"><path d="M410 247h35"/><path d="M800 247h35"/><path d="M1007 360v35"/><path d="M835 507h-35"/><path d="M445 507h-35"/><path d="M225 625H35V247h20"/></g>
+<rect x="65" y="145" width="325" height="210" rx="16" fill="#fffaf0" stroke="#dce3eb"/>
+<circle cx="103" cy="182" r="18" fill="#ffd21e"/>
+<text x="98" y="189" font-size="20" fill="#3f3507" font-weight="700">1</text>
+<g transform="translate(314 162)" fill="none" stroke="#29374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44h48M12 43V31l14-9 10-16 12 6-9 19-11 9v3M43 10l10 5-3 12M50 27l-5 4m5-4 5 3"/><circle cx="23" cy="29" r="5"/><circle cx="38" cy="12" r="5"/></g>
+<text x="86" y="236" font-size="21" fill="#1d2939" font-weight="700">Set up + demonstrate</text>
+<text x="86" y="267" font-size="17" fill="#536174" font-weight="400">Choose a task and robot.</text>
+<text x="86" y="292" font-size="17" fill="#536174" font-weight="400">Teleoperate, or script a simulator.</text>
+<text x="86" y="332" font-size="10" fill="#76601b" font-weight="700">HERE: SO-101 + SCRIPTED EXPERT</text>
+<rect x="455" y="145" width="325" height="210" rx="16" fill="#fffaf0" stroke="#dce3eb"/>
+<circle cx="493" cy="182" r="18" fill="#ffd21e"/>
+<text x="488" y="189" font-size="20" fill="#3f3507" font-weight="700">2</text>
+<g transform="translate(704 162)" fill="none" stroke="#29374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="28" cy="10" rx="22" ry="8"/><path d="M6 10v30c0 11 44 11 44 0V10M6 25c0 11 44 11 44 0M6 38c0 11 44 11 44 0"/></g>
+<text x="476" y="236" font-size="21" fill="#1d2939" font-weight="700">Record a LeRobot dataset</text>
+<text x="476" y="267" font-size="17" fill="#536174" font-weight="400">Synchronize RGB, joint state</text>
+<text x="476" y="292" font-size="17" fill="#536174" font-weight="400">and target actions. Save episodes.</text>
+<text x="476" y="332" font-size="10" fill="#76601b" font-weight="700">HERE: 250 EPISODES · MP4 + PARQUET</text>
+<rect x="845" y="145" width="325" height="210" rx="16" fill="#f4f8fc" stroke="#dce3eb"/>
+<circle cx="883" cy="182" r="18" fill="#ffd21e"/>
+<text x="878" y="189" font-size="20" fill="#3f3507" font-weight="700">3</text>
+<g transform="translate(1094 162)" fill="none" stroke="#29374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="40" height="30" rx="5"/><path d="m10 29 8-9 8 6 9-10M15 47h20M25 37v10m18-16 13 15"/><circle cx="40" cy="28" r="11" fill="#fff"/></g>
+<text x="866" y="236" font-size="21" fill="#1d2939" font-weight="700">Inspect the demonstrations</text>
+<text x="866" y="267" font-size="17" fill="#536174" font-weight="400">Replay both cameras; compare</text>
+<text x="866" y="292" font-size="17" fill="#536174" font-weight="400">state, actions and placements.</text>
+<text x="866" y="332" font-size="10" fill="#38607f" font-weight="700">YOU DO THIS IN THE WORKSHOP</text>
+<rect x="845" y="405" width="325" height="210" rx="16" fill="#fffaf0" stroke="#dce3eb"/>
+<circle cx="883" cy="442" r="18" fill="#ffd21e"/>
+<text x="878" y="449" font-size="20" fill="#3f3507" font-weight="700">4</text>
+<g transform="translate(1094 422)" fill="none" stroke="#29374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 29 17 48 9M10 9v27l19 12 19-12V9M29 17v31M10 36l19-12 19 12M10 9l19 15L48 9"/><circle cx="10" cy="9" r="4" fill="#ffd21e"/><circle cx="29" cy="24" r="4" fill="#ffd21e"/><circle cx="48" cy="36" r="4" fill="#ffd21e"/></g>
+<text x="866" y="496" font-size="21" fill="#1d2939" font-weight="700">Train an imitation policy</text>
+<text x="866" y="527" font-size="17" fill="#536174" font-weight="400">ACT learns action sequences</text>
+<text x="866" y="552" font-size="17" fill="#536174" font-weight="400">from images and joint state.</text>
+<text x="866" y="592" font-size="10" fill="#76601b" font-weight="700">PREPARED BEFORE THE WORKSHOP</text>
+<rect x="455" y="405" width="325" height="210" rx="16" fill="#fffaf0" stroke="#dce3eb"/>
+<circle cx="493" cy="442" r="18" fill="#ffd21e"/>
+<text x="488" y="449" font-size="20" fill="#3f3507" font-weight="700">5</text>
+<g transform="translate(704 422)" fill="none" stroke="#29374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 39H9a8 8 0 0 1-1-16 13 13 0 0 1 24-11 10 10 0 0 1 17 9 9 9 0 0 1-1 18h-7M28 49V23m-9 9 9-9 9 9"/></g>
+<text x="476" y="496" font-size="21" fill="#1d2939" font-weight="700">Share the checkpoint</text>
+<text x="476" y="527" font-size="17" fill="#536174" font-weight="400">Keep weights, configuration and</text>
+<text x="476" y="552" font-size="17" fill="#536174" font-weight="400">normalization with a model card.</text>
+<text x="476" y="592" font-size="10" fill="#76601b" font-weight="700">HERE: PINNED MODEL ON THE HF HUB</text>
+<rect x="65" y="405" width="325" height="210" rx="16" fill="#f4f8fc" stroke="#dce3eb"/>
+<circle cx="103" cy="442" r="18" fill="#ffd21e"/>
+<text x="98" y="449" font-size="20" fill="#3f3507" font-weight="700">6</text>
+<g transform="translate(314 422)" fill="none" stroke="#29374b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="48" height="45" rx="7"/><path d="m13 29 9 9 21-23M13 14h12"/></g>
+<text x="86" y="496" font-size="21" fill="#1d2939" font-weight="700">Run, evaluate, improve</text>
+<text x="86" y="527" font-size="17" fill="#536174" font-weight="400">Observe → predict → act. Check</text>
+<text x="86" y="552" font-size="17" fill="#536174" font-weight="400">outcomes; use failures to improve data.</text>
+<text x="86" y="592" font-size="10" fill="#38607f" font-weight="700">YOU RUN ACT IN MUJOCO ON CPU</text>
+<text x="65" y="678" font-size="18" fill="#536174" font-weight="400">In this workshop: inspect prepared data → understand the training recipe → run the supplied ACT policy.</text>
+</g></svg>

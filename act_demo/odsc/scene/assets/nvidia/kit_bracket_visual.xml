@@ -1,0 +1,4 @@
+<mujoco>
+  <geom type="mesh" mesh="kit_bracket_0" material="kit_bracket_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_bracket_1" material="kit_bracket_1_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

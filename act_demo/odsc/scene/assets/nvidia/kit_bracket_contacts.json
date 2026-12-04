@@ -1,0 +1,17 @@
+{
+  "method": "CoACD",
+  "files": [
+    "kit_bracket_contact_0.obj",
+    "kit_bracket_contact_1.obj",
+    "kit_bracket_contact_2.obj",
+    "kit_bracket_contact_3.obj",
+    "kit_bracket_contact_4.obj",
+    "kit_bracket_contact_5.obj",
+    "kit_bracket_contact_6.obj",
+    "kit_bracket_contact_7.obj",
+    "kit_bracket_contact_8.obj",
+    "kit_bracket_contact_9.obj"
+  ],
+  "threshold": 0.06,
+  "native_scale": 1.0
+}

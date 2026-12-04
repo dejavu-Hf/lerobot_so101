@@ -1,0 +1,5 @@
+<mujoco>
+  <geom type="mesh" mesh="kit_basket_0" material="kit_basket_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_basket_1" material="kit_basket_1_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="kit_basket_2" material="kit_basket_2_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

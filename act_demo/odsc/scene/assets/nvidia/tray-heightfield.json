@@ -1,0 +1,20 @@
+{
+  "bounds": [
+    [
+      -0.127855182,
+      -0.13499999,
+      0.0
+    ],
+    [
+      0.127855182,
+      0.13499999,
+      0.0212726413
+    ]
+  ],
+  "grid": [
+    256,
+    256
+  ],
+  "height_max_m": 0.0212726413,
+  "collision": "stationary tray upper surface sampled from converted USD triangle mesh"
+}

@@ -1,0 +1,6 @@
+<mujoco>
+  <geom type="mesh" mesh="bench_0" material="bench_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="bench_1" material="bench_1_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="bench_2" material="bench_2_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="bench_3" material="bench_3_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

@@ -1,0 +1,5 @@
+<mujoco>
+  <geom type="mesh" mesh="box_0" material="box_0_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="box_1" material="box_1_mat" contype="0" conaffinity="0" mass="0" group="2" />
+  <geom type="mesh" mesh="box_2" material="box_2_mat" contype="0" conaffinity="0" mass="0" group="2" />
+</mujoco>

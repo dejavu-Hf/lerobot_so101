@@ -1,0 +1,189 @@
+{
+  "status": "preview_awaiting_scene_review",
+  "task": "Pick the object inside the marked pickup area and place it in the lined output tray. Leave the four spare objects in place.",
+  "objects": [
+    {
+      "id": "bottle",
+      "label": "Green bottle",
+      "alias": "bottle",
+      "extent": [
+        0.0514,
+        0.0514,
+        0.092
+      ],
+      "mass": 0.07,
+      "quat": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "strategy": "Wide side pinch around the bottle body",
+      "grasp_local": [
+        -0.009,
+        0,
+        0.01
+      ],
+      "roll": -1.25,
+      "collision_parts": 1
+    },
+    {
+      "id": "socket",
+      "label": "Metal socket",
+      "alias": "kit_socket",
+      "extent": [
+        0.03033572994172573,
+        0.03033572994172573,
+        0.0447936126292916
+      ],
+      "mass": 0.055,
+      "quat": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "strategy": "Narrow cylindrical pinch on the socket body",
+      "grasp_local": [
+        -0.009,
+        0,
+        0.012
+      ],
+      "roll": -1.25,
+      "collision_parts": 1
+    },
+    {
+      "id": "screwdriver",
+      "label": "Slotted screwdriver",
+      "alias": "kit_screwdriver",
+      "extent": [
+        0.14802801609039307,
+        0.027237363159656525,
+        0.025998114608228207
+      ],
+      "mass": 0.08,
+      "quat": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "strategy": "Offset handle pinch, aligned with the tool",
+      "grasp_local": [
+        -0.042,
+        0,
+        0.018
+      ],
+      "roll": -1.25,
+      "collision_parts": 2
+    },
+    {
+      "id": "tape",
+      "label": "Tape roll",
+      "alias": "kit_tape",
+      "extent": [
+        0.054927073419094086,
+        0.01902727782726288,
+        0.05492565967142582
+      ],
+      "mass": 0.02,
+      "quat": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0,
+        0
+      ],
+      "strategy": "Pinch an annular rim, with clearance inside the hole",
+      "grasp_local": [
+        0.019,
+        0,
+        0.016
+      ],
+      "roll": -1.25,
+      "collision_parts": 16
+    },
+    {
+      "id": "bracket",
+      "label": "Small angle bracket",
+      "alias": "kit_bracket",
+      "extent": [
+        0.022805452346801758,
+        0.022595451213419437,
+        0.01794628147035837
+      ],
+      "mass": 0.008,
+      "quat": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "strategy": "Precision pinch on the upright corner/flange",
+      "grasp_local": [
+        -0.006,
+        0,
+        0.014
+      ],
+      "roll": -1.25,
+      "collision_parts": 10
+    }
+  ],
+  "layouts": [
+    {
+      "id": "A",
+      "label": "Near left",
+      "xy": [
+        0.2,
+        -0.16
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Far left",
+      "xy": [
+        0.29,
+        -0.18
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Center",
+      "xy": [
+        0.25,
+        -0.08
+      ]
+    },
+    {
+      "id": "D",
+      "label": "Far right",
+      "xy": [
+        0.31,
+        0.02
+      ]
+    },
+    {
+      "id": "E",
+      "label": "Near right",
+      "xy": [
+        0.19,
+        0.03
+      ]
+    }
+  ],
+  "planned_episodes": 250,
+  "plan": "5 objects \u00d7 5 layout centers \u00d7 10 jittered successful demonstrations",
+  "jitter_xy_m": 0.012,
+  "yaw_jitter_degrees": 35,
+  "basket_xy": [
+    0.16,
+    0.235
+  ],
+  "basket_inner_half_xy": [
+    0.19,
+    0.11
+  ],
+  "active_pick_mat_top_m": 0.004,
+  "source_revision": "524747d9b5e1f21b5b18b56041788c01d745f1a1",
+  "grasp_validation": "Initial five-object physical pick-and-place pilot at layout C, seed 0 passed 5/5; broader contact validation with jitter is pending scene approval.",
+  "limits": "Native-scale USD visuals. Contact proxies, masses and friction are authored approximations. Preview policy has not been trained."
+}
